@@ -14,6 +14,26 @@ Emby was free and developed under community, but there is a day they decided to 
 
 ![Example Result](./example.png)
 
+## Project Structure
+
+```
+shared/
+  responses.json       # Single source of truth for all mock API responses
+  endpoints.conf       # Shared endpoint/host definitions for shell scripts
+scripts/
+  generate-configs.sh  # Generates nginx.conf and Surge scripts from shared/responses.json
+Surge/
+  emby-unlock.js       # Unified Surge script (recommended)
+  emby-adr-*.js        # Individual Surge scripts (auto-generated)
+startup/               # Container init scripts
+```
+
+To modify response payloads, edit `shared/responses.json` then run:
+
+    ./scripts/generate-configs.sh
+
+This regenerates `nginx.conf` and the individual Surge scripts to keep everything in sync.
+
 ## Instructions - Server
 
 Find some where safe to download our git repo
@@ -45,15 +65,20 @@ After the first start up, you will have your unlocked emby container image. Inpu
 
 - Requirement - Surge iOS/macOS with JS Engine Support
 
-1 Download & Upload
+**Option A: Unified Script (recommended)**
+
+Use the single [emby-unlock.js](./Surge/emby-unlock.js) which handles all three endpoints:
+
+```
+[Script]
+emby-unlock = script-path=https://example.com/emby-unlock.js,requires-body=1,max-size=0,type=http-response,pattern=^https://mb3admin.com/admin/service/registration/(validate|validateDevice|getStatus)
+```
+
+**Option B: Individual Scripts (legacy)**
 
 - [emby-adr-v.js](./Surge/emby-adr-v.js)
 - [emby-adr-vD.js](./Surge/emby-adr-vD.js)
 - [emby-adr-gS.js](./Surge/emby-adr-gS.js)
-
-Above files are required, Surge will download them automatically. Note that those file reqires to be accessible worldwide.
-
-2 Insert Following Configuration
 
 ```
 [Script]
@@ -61,6 +86,8 @@ emby-adr-vD.js = script-path=https://example.com/emby-adr-vD.js,requires-body=1,
 emby-adr-v.js = script-path=https://example.com/emby-adr-v.js,requires-body=1,max-size=0,type=http-response,pattern=^https://mb3admin.com/admin/service/registration/validate
 emby-adr-gS.js = script-path=https://example.com/emby-adr-gS.js,requires-body=1,max-size=0,type=http-response,pattern=^https://mb3admin.com/admin/service/registration/getStatus
 ```
+
+**Note:** Individual scripts are auto-generated from `shared/responses.json`. Run `./scripts/generate-configs.sh` after editing the shared payloads to regenerate them and `nginx.conf`.
 
 3 Update Config & Resources in Surge
 

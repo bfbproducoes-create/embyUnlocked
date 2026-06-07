@@ -1,0 +1,27 @@
+{
+  "validateDevice": {
+    "path": "/admin/service/registration/validateDevice",
+    "response": {
+      "cacheExpirationDays": 233,
+      "message": "Device Valid",
+      "resultCode": "GOOD"
+    }
+  },
+  "validate": {
+    "path": "/admin/service/registration/validate",
+    "response": {
+      "featId": "",
+      "registered": true,
+      "expDate": "2333-10-01",
+      "key": ""
+    }
+  },
+  "getStatus": {
+    "path": "/admin/service/registration/getStatus",
+    "response": {
+      "deviceStatus": "0",
+      "planType": "Lifetime",
+      "subscriptions": {}
+    }
+  }
+}

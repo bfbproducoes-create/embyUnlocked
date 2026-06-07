@@ -73,6 +73,7 @@ RUN service nginx restart
 RUN echo "Cleaning APT System" && \
  apt remove --purge -y cpio jq curl rpm2cpio && apt autoremove -y && rm -rf /var/lib/apt/lists/*
 
+COPY shared/* /cracks/shared/
 COPY emby/* /etc/services.d/emby/
 COPY startup/* /etc/cont-init.d/
 
