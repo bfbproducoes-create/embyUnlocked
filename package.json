@@ -1,0 +1,16 @@
+{
+  "name": "emby-unlocked",
+  "version": "1.0.0",
+  "description": "Unit tests for EmbyUnlocked",
+  "private": true,
+  "scripts": {
+    "test": "jest",
+    "test:surge": "jest --testPathPattern=tests/surge",
+    "test:shell": "bats tests/shell",
+    "test:nginx": "jest --testPathPattern=tests/nginx",
+    "test:all": "npm run test && npm run test:shell"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
