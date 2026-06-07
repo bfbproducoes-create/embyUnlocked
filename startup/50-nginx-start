@@ -1,9 +1,11 @@
 #!/usr/bin/with-contenv bash
 
+source /cracks/shared/endpoints.conf
+
 nginx
 
 echo "testing..."
-curl -X POST https://mb3admin.com/admin/service/registration/validate
-curl -X POST https://mb3admin.com/admin/service/registration/validateDevice
-curl -X POST https://mb3admin.com/admin/service/registration/getStatus
+for endpoint in "${REGISTRATION_ENDPOINTS[@]}"; do
+  curl -X POST "https://${MB3_HOST}${endpoint}"
+done
 echo ">_<"
