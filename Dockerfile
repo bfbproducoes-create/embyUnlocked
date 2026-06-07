@@ -1,19 +1,19 @@
-FROM lsiobase/ubuntu:bionic
+FROM lsiobase/ubuntu:jammy
 
 ENV DEBIAN_FRONTEND="noninteractive" 
 
 RUN echo "Bootstrap APT System" && \
  rm -rf /etc/apt/sources.list && \
- echo "deb http://mirrors.aliyun.com/ubuntu focal main restricted" >> /etc/apt/sources.list && \
- echo "deb http://mirrors.aliyun.com/ubuntu focal-updates main restricted" >> /etc/apt/sources.list && \
- echo "deb http://mirrors.aliyun.com/ubuntu focal universe" >> /etc/apt/sources.list && \
- echo "deb http://mirrors.aliyun.com/ubuntu focal-updates universe" >> /etc/apt/sources.list && \
- echo "deb http://mirrors.aliyun.com/ubuntu focal multiverse" >> /etc/apt/sources.list && \
- echo "deb http://mirrors.aliyun.com/ubuntu focal-updates multiverse" >> /etc/apt/sources.list && \
- echo "deb http://mirrors.aliyun.com/ubuntu focal-backports main restricted universe multiverse" >> /etc/apt/sources.list && \
- echo "deb http://mirrors.aliyun.com/ubuntu focal-security main restricted" >> /etc/apt/sources.list && \
- echo "deb http://mirrors.aliyun.com/ubuntu focal-security universe" >> /etc/apt/sources.list && \
- echo "deb http://mirrors.aliyun.com/ubuntu focal-security multiverse" >> /etc/apt/sources.list && \
+ echo "deb http://archive.ubuntu.com/ubuntu jammy main restricted" >> /etc/apt/sources.list && \
+ echo "deb http://archive.ubuntu.com/ubuntu jammy-updates main restricted" >> /etc/apt/sources.list && \
+ echo "deb http://archive.ubuntu.com/ubuntu jammy universe" >> /etc/apt/sources.list && \
+ echo "deb http://archive.ubuntu.com/ubuntu jammy-updates universe" >> /etc/apt/sources.list && \
+ echo "deb http://archive.ubuntu.com/ubuntu jammy multiverse" >> /etc/apt/sources.list && \
+ echo "deb http://archive.ubuntu.com/ubuntu jammy-updates multiverse" >> /etc/apt/sources.list && \
+ echo "deb http://archive.ubuntu.com/ubuntu jammy-backports main restricted universe multiverse" >> /etc/apt/sources.list && \
+ echo "deb http://security.ubuntu.com/ubuntu jammy-security main restricted" >> /etc/apt/sources.list && \
+ echo "deb http://security.ubuntu.com/ubuntu jammy-security universe" >> /etc/apt/sources.list && \
+ echo "deb http://security.ubuntu.com/ubuntu jammy-security multiverse" >> /etc/apt/sources.list && \
  apt update -y && apt dist-upgrade -y && apt upgrade -y && apt autoremove -y
 
 RUN echo "Install APT Packages" && \
@@ -49,8 +49,9 @@ RUN echo "Signing Certifications" && \
   -newkey rsa:2048 \
   -keyout /cracks/ssl/root.key -out /cracks/ssl/root.crt \
   -subj "/C=GB/ST=London/L=London/O=Global Security/OU=IT Department/CN=mb3admin.com" && \
- echo "Key Identity: " && \
- cat /cracks/ssl/* && \
+ echo "Certificate fingerprint:" && \
+ openssl x509 -in /cracks/ssl/root.crt -noout -fingerprint -sha256 && \
+ chmod 600 /cracks/ssl/root.key && \
  echo "Sending Certifications to System" && \
  mkdir -p /usr/share/ca-certificates/extra && cp /cracks/ssl/root.crt /usr/share/ca-certificates/extra/ && \
  echo "extra/root.crt" >> /etc/ca-certificates.conf && update-ca-certificates
